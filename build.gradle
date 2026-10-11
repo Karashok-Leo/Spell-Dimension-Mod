@@ -284,50 +284,66 @@ def tokenFile = rootProject.file('curseforge-token')
 def changelogFile = rootProject.file('CHANGELOG.md')
 def releaseType = providers.gradleProperty('curseforge_release_type')
 def cfProjectId = providers.gradleProperty('curseforge_project_id')
+def releaseJar = tasks.named('remapJar').flatMap { it.archiveFile }
 
+def validateRelease = {
+    if (!(releaseType.get() in ['alpha', 'beta', 'release'])) {
+        throw new GradleException('curseforge_release_type must be alpha, beta or release.')
+    }
+    if (!changelogFile.isFile() || changelogFile.getText('UTF-8').trim().isEmpty()) {
+        throw new GradleException("Write the release notes in ${changelogFile.name} before publishing or previewing.")
+    }
+}
 def readToken = {
     if (!tokenFile.isFile()) {
         throw new GradleException('Create curseforge-token in the repository root and put your CurseForge upload token on one line.')
     }
     def token = tokenFile.getText('UTF-8').replaceFirst('^\uFEFF', '').trim()
-    if (token.isEmpty()|| token.contains('\n') || token.contains('\r')) {
+    if (token.isEmpty() || token.contains('\n') || token.contains('\r')) {
         throw new GradleException('curseforge-token must contain one non-empty CurseForge upload token, without quotes or a property name.')
     }
     return token
 }
 
-['publishCurseForge': false, 'previewCurseForge': true].each { taskName, preview ->
-    tasks.register(taskName, TaskPublishCurseForge) {
-        group = 'publishing'
-        description = preview
-                ? 'Builds the release JAR and previews CurseForge metadata without uploading or reading the token.'
-                : 'Builds and publishes the remapped release JAR to CurseForge.'
-        dependsOn tasks.named('build')
-        // This plugin accesses project state while executing its task.
-        notCompatibleWithConfigurationCache('CurseForgeGradle uses project state during publication.')
-        debugMode = preview
-        // Resolve credentials only during actual publication, never during configuration.
-        apiToken = preview ? 'preview-no-token-required' : readToken
-        disableVersionDetection()
+tasks.register('publishCurseForge', TaskPublishCurseForge) {
+    group = 'publishing'
+    description = 'Builds and publishes the release JAR to CurseForge.'
+    dependsOn tasks.named('build')
+    notCompatibleWithConfigurationCache('CurseForgeGradle uses project state during publication.')
+    apiToken = readToken
+    disableVersionDetection()
 
-        def artifact = upload(cfProjectId.get(), tasks.named('remapJar').flatMap { it.archiveFile })
-        artifact.releaseType = releaseType
-        artifact.changelog = changelogFile
-        artifact.changelogType = 'markdown'
-        artifact.addGameVersion(project.minecraft_version)
-        artifact.addModLoader('Fabric')
-        artifact.addEnvironment('Client', 'Server')
+    def artifact = upload(cfProjectId.get(), releaseJar)
+    artifact.releaseType = releaseType
+    artifact.changelog = changelogFile
+    artifact.changelogType = 'markdown'
+    artifact.addGameVersion(project.minecraft_version)
+    artifact.addModLoader('Fabric')
+    artifact.addEnvironment('Client', 'Server')
+    doFirst {
+        validateRelease()
+        readToken()
+    }
+}
 
-        doFirst {
-            if (!(releaseType.get() in ['alpha', 'beta', 'release'])) {
-                throw new GradleException('curseforge_release_type must be alpha, beta or release.')
-            }
-            if (!changelogFile.isFile() || changelogFile.getText('UTF-8').trim().isEmpty()) {
-                throw new GradleException("Write the release notes in ${changelogFile.name} before publishing or previewing.")
-            }
-            if (!preview) {
-                readToken()
-            }
-        }
+tasks.register('publishCurseForgePreview', TaskPublishCurseForge) {
+    group = 'publishing'
+    description = 'Builds the release JAR and previews CurseForge metadata without uploading.'
+    dependsOn tasks.named('build')
+    notCompatibleWithConfigurationCache('CurseForgeGradle uses project state during publication.')
+    debugMode = true
+    apiToken = 'preview-no-token-required'
+    disableVersionDetection()
+
+    def artifact = upload(cfProjectId.get(), releaseJar)
+    artifact.releaseType = releaseType
+    artifact.changelog = changelogFile
+    artifact.changelogType = 'markdown'
+    artifact.addGameVersion(project.minecraft_version)
+    artifact.addModLoader('Fabric')
+    artifact.addEnvironment('Client', 'Server')
+    doFirst {
+        validateRelease()
+        readToken()
     }
 }
