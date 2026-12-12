@@ -8,6 +8,7 @@ import karashokleo.spell_dimension.content.effect.*;
 import karashokleo.spell_dimension.content.entity.BallLightningEntity;
 import karashokleo.spell_dimension.content.entity.BlackHoleEntity;
 import karashokleo.spell_dimension.content.entity.ChainLightningEntity;
+import karashokleo.spell_dimension.content.entity.SingularityEntity;
 import karashokleo.spell_dimension.content.spell.ChainLightningSpell;
 import karashokleo.spell_dimension.content.spell.ConvergeSpell;
 import karashokleo.spell_dimension.content.spell.RandomEffectSpell;
@@ -78,6 +79,12 @@ public enum SpellTexts
         "黑洞",
         "Create a Black Hole that continuously attracts surrounding creatures and deals damage, disappearing after %d seconds. The higher your spell power, the larger the radius of the black hole. Each attraction deals %.1fx spell power damage.".formatted(BlackHoleEntity.LIFESPAN / 20, BlackHoleEntity.DAMAGE_FACTOR),
         "制造一个黑洞，持续吸引周围的生物并造成伤害，%d秒后消失。法术强度越高，黑洞半径越大。每次吸引造成%.1f倍法术强度的伤害。".formatted(BlackHoleEntity.LIFESPAN / 20, BlackHoleEntity.DAMAGE_FACTOR)
+    ),
+    SINGULARITY(
+        "Singularity",
+        "奇点坍缩",
+        "Open a black hole where you aim. It pulls in enemies within %d blocks, then collapses. The shockwave travels %d blocks, knocking enemies back and dealing %.1fx spell power as arcane damage.".formatted(SingularityEntity.PULL_RADIUS, SingularityEntity.WAVE_RADIUS, SingularityEntity.DAMAGE_FACTOR),
+        "在瞄准处生成黑洞，吸引%d格内的敌人。黑洞坍缩时释放冲击波，向外扩散%d格，击退敌人并造成%.1f倍法术强度的奥秘伤害。".formatted(SingularityEntity.PULL_RADIUS, SingularityEntity.WAVE_RADIUS, SingularityEntity.DAMAGE_FACTOR)
     ),
     PHASE(
         "Phase",

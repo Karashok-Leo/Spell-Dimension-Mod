@@ -101,6 +101,7 @@ public class SDSpellInfusionRecipes
         add(exporter, AllSpells.ARCANE_BARRIER, SpellSchools.ARCANE, Items.GLASS);
         add(exporter, AllSpells.INCARCERATE, SpellSchools.ARCANE, ComplementItems.BLACKSTONE_CORE);
         add(exporter, AllSpells.BLACK_HOLE, SpellSchools.ARCANE, Items.DRAGON_EGG);
+        add(exporter, AllSpells.SINGULARITY, SpellSchools.ARCANE, Items.NETHER_STAR);
         add(exporter, AllSpells.FINAL_STRIKE, SpellSchools.ARCANE, DDItems.SOUL_CRYSTAL);
         add(exporter, AllSpells.ARCANE_BEAM, SpellSchools.ARCANE, MythicBlocks.KYBER.getStorageBlock().asItem());
         add(exporter, AllSpells.ARCANE_FLOURISH, SpellSchools.ARCANE, net.trique.mythicupgrades.block.MythicBlocks.AMETRINE_BLOCK.asItem());

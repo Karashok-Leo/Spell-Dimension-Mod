@@ -82,6 +82,8 @@ public class SpellDimensionClient implements ClientModInitializer
         EntityRendererRegistry.register(AllEntities.LOCATE_PORTAL, LocatePortalRenderer::new);
         EntityRendererRegistry.register(AllEntities.CONSCIOUSNESS_EVENT, EmptyEntityRenderer::new);
         EntityRendererRegistry.register(AllEntities.BLACK_HOLE, BlackHoleRenderer::new);
+        EntityRendererRegistry.register(AllEntities.SINGULARITY, EmptyEntityRenderer::new);
+        SingularityRenderer.register();
         EntityRendererRegistry.register(AllEntities.CHAIN_LIGHTNING, EmptyEntityRenderer::new);
         EntityRendererRegistry.register(AllEntities.BALL_LIGHTNING, BallLightningRenderer::new);
         EntityRendererRegistry.register(AllEntities.RAILGUN, RailgunRenderer::new);

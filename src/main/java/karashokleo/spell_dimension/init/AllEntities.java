@@ -16,6 +16,7 @@ public class AllEntities
     public static EntityType<LocatePortalEntity> LOCATE_PORTAL;
     public static EntityType<ConsciousnessEventEntity> CONSCIOUSNESS_EVENT;
     public static EntityType<BlackHoleEntity> BLACK_HOLE;
+    public static EntityType<SingularityEntity> SINGULARITY;
     public static EntityType<ChainLightningEntity> CHAIN_LIGHTNING;
     public static EntityType<BallLightningEntity> BALL_LIGHTNING;
     public static EntityType<RailgunEntity> RAILGUN;
@@ -39,6 +40,15 @@ public class AllEntities
             .fireImmune()
             .trackRangeChunks(10)
             .trackedUpdateRate(10)
+            .build();
+        SINGULARITY = FabricEntityTypeBuilder.<SingularityEntity>create()
+            .entityFactory(SingularityEntity::new)
+            .spawnGroup(SpawnGroup.MISC)
+            .dimensions(EntityDimensions.fixed(1, 1))
+            .fireImmune()
+            .disableSaving()
+            .disableSummon()
+            .trackRangeChunks(6)
             .build();
         CHAIN_LIGHTNING = FabricEntityTypeBuilder.<ChainLightningEntity>create()
             .entityFactory(ChainLightningEntity::new)
@@ -72,6 +82,7 @@ public class AllEntities
         Registry.register(Registries.ENTITY_TYPE, SpellDimension.modLoc("locate_portal"), LOCATE_PORTAL);
         Registry.register(Registries.ENTITY_TYPE, SpellDimension.modLoc("consciousness_event"), CONSCIOUSNESS_EVENT);
         Registry.register(Registries.ENTITY_TYPE, SpellDimension.modLoc("black_hole"), BLACK_HOLE);
+        Registry.register(Registries.ENTITY_TYPE, SpellDimension.modLoc("singularity"), SINGULARITY);
         Registry.register(Registries.ENTITY_TYPE, SpellDimension.modLoc("chain_lightning"), CHAIN_LIGHTNING);
         Registry.register(Registries.ENTITY_TYPE, SpellDimension.modLoc("ball_lightning"), BALL_LIGHTNING);
         Registry.register(Registries.ENTITY_TYPE, SpellDimension.modLoc("railgun"), RAILGUN);

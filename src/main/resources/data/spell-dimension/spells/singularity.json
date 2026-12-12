@@ -1,0 +1,26 @@
+{
+  "school": "ARCANE",
+  "range": 20,
+  "cast": {
+    "duration": 1.5,
+    "animation": "spell_engine:one_handed_area_charge",
+    "sound": {
+      "id": "spell_engine:generic_arcane_casting",
+      "randomness": 0
+    }
+  },
+  "release": {
+    "target": {
+      "type": "SELF"
+    },
+    "animation": "spell_engine:one_handed_area_release",
+    "sound": {
+      "id": "spell_engine:generic_arcane_release"
+    }
+  },
+  "impact": [],
+  "cost": {
+    "cooldown_duration": 32,
+    "exhaust": 2
+  }
+}

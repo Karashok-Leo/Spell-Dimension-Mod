@@ -109,6 +109,7 @@ public class AllSpells
     // Tier 3
     public static final Identifier ARCANE_OVERDRIVE = fromCraftingWithId("spellbladenext:arcaneoverdrive").withTier(2).build();
     public static final Identifier BLACK_HOLE = fromCrafting("black_hole").withTier(2).build();
+    public static final Identifier SINGULARITY = fromCrafting("singularity").withTier(2).build();
     public static final Identifier MAELSTROM = fromCraftingWithId("spellbladenext:maelstrom").withTier(2).build();
     public static final Identifier ECHO_STORM = fromCraftingWithId("spellbladenext:bladestorm").withTier(2).build();
 
@@ -258,6 +259,7 @@ public class AllSpells
         registerImpactHandler(SHIFT, ShiftSpell::handle);
         registerImpactHandler(CONVERGE, ConvergeSpell::handle);
         registerImpactHandler(BLACK_HOLE, BlackHoleSpell::handle);
+        registerImpactHandler(SINGULARITY, SingularitySpell::handle);
         registerImpactHandler(ICICLE, IcicleSpell::handle);
         registerImpactHandler(LIGHT, LightSpell::handle);
         registerImpactHandler(LOCATE, LocateSpell::handle);
