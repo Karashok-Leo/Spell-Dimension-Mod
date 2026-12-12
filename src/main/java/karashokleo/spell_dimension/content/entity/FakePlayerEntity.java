@@ -148,6 +148,12 @@ public class FakePlayerEntity extends LivingEntity
     }
 
     @Override
+    public Iterable<ItemStack> getHandItems()
+    {
+        return heldItems;
+    }
+
+    @Override
     public Iterable<ItemStack> getArmorItems()
     {
         return armorItems;
