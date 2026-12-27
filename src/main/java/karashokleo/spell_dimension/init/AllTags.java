@@ -328,6 +328,7 @@ public class AllTags
                 Items.COMMAND_BLOCK_MINECART,
                 AllItems.MEDAL,
                 AllItems.DEBUG_STAFF,
+                AllItems.XENO_DEBUGGER,
                 AllItems.BROKEN_ITEM,
                 AllItems.CREATIVE_SOUL_CONTAINER,
                 AllItems.MIRAGE_REFLECTOR,

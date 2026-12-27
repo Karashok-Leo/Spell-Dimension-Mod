@@ -13,6 +13,8 @@ import karashokleo.spell_dimension.client.misc.SpiritTomeKeyHandler;
 import karashokleo.spell_dimension.client.quest.QuestItemTooltipComponent;
 import karashokleo.spell_dimension.client.quest.QuestItemTooltipData;
 import karashokleo.spell_dimension.client.render.*;
+import karashokleo.spell_dimension.client.render.xeno.XenoMoveEffects;
+import karashokleo.spell_dimension.client.render.xeno.XenoRenderer;
 import karashokleo.spell_dimension.client.screen.*;
 import karashokleo.spell_dimension.config.EnchantmentToEntryConfig;
 import karashokleo.spell_dimension.config.QuestToEntryConfig;
@@ -83,11 +85,14 @@ public class SpellDimensionClient implements ClientModInitializer
         EntityRendererRegistry.register(AllEntities.CONSCIOUSNESS_EVENT, EmptyEntityRenderer::new);
         EntityRendererRegistry.register(AllEntities.BLACK_HOLE, BlackHoleRenderer::new);
         EntityRendererRegistry.register(AllEntities.SINGULARITY, EmptyEntityRenderer::new);
-        SingularityRenderer.register();
         EntityRendererRegistry.register(AllEntities.CHAIN_LIGHTNING, EmptyEntityRenderer::new);
         EntityRendererRegistry.register(AllEntities.BALL_LIGHTNING, BallLightningRenderer::new);
         EntityRendererRegistry.register(AllEntities.RAILGUN, RailgunRenderer::new);
         EntityRendererRegistry.register(AllEntities.FAKE_PLAYER, FakePlayerRenderer::new);
+        EntityRendererRegistry.register(AllEntities.XENO, EmptyEntityRenderer::new);
+        XenoMoveEffects.register();
+        XenoRenderer.register();
+        SingularityRenderer.register();
 
         BuiltinItemRendererRegistry.INSTANCE.register(AllItems.MACRO_ELECTRON, new MacroElectronRenderer());
 

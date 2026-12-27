@@ -2,6 +2,7 @@ package karashokleo.spell_dimension.init;
 
 import karashokleo.spell_dimension.SpellDimension;
 import karashokleo.spell_dimension.content.entity.*;
+import karashokleo.spell_dimension.content.entity.xeno.XenoEntity;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder;
 import net.minecraft.entity.EntityDimensions;
@@ -17,6 +18,7 @@ public class AllEntities
     public static EntityType<ConsciousnessEventEntity> CONSCIOUSNESS_EVENT;
     public static EntityType<BlackHoleEntity> BLACK_HOLE;
     public static EntityType<SingularityEntity> SINGULARITY;
+    public static EntityType<XenoEntity> XENO;
     public static EntityType<ChainLightningEntity> CHAIN_LIGHTNING;
     public static EntityType<BallLightningEntity> BALL_LIGHTNING;
     public static EntityType<RailgunEntity> RAILGUN;
@@ -49,6 +51,15 @@ public class AllEntities
             .disableSaving()
             .disableSummon()
             .trackRangeChunks(6)
+            .build();
+        XENO = FabricEntityTypeBuilder.<XenoEntity>create()
+            .entityFactory(XenoEntity::new)
+            .spawnGroup(SpawnGroup.MISC)
+            .dimensions(EntityDimensions.fixed(1, 1))
+            .fireImmune()
+            .disableSaving()
+            .trackRangeChunks(12)
+            .trackedUpdateRate(1)
             .build();
         CHAIN_LIGHTNING = FabricEntityTypeBuilder.<ChainLightningEntity>create()
             .entityFactory(ChainLightningEntity::new)
@@ -83,6 +94,7 @@ public class AllEntities
         Registry.register(Registries.ENTITY_TYPE, SpellDimension.modLoc("consciousness_event"), CONSCIOUSNESS_EVENT);
         Registry.register(Registries.ENTITY_TYPE, SpellDimension.modLoc("black_hole"), BLACK_HOLE);
         Registry.register(Registries.ENTITY_TYPE, SpellDimension.modLoc("singularity"), SINGULARITY);
+        Registry.register(Registries.ENTITY_TYPE, SpellDimension.modLoc("xeno"), XENO);
         Registry.register(Registries.ENTITY_TYPE, SpellDimension.modLoc("chain_lightning"), CHAIN_LIGHTNING);
         Registry.register(Registries.ENTITY_TYPE, SpellDimension.modLoc("ball_lightning"), BALL_LIGHTNING);
         Registry.register(Registries.ENTITY_TYPE, SpellDimension.modLoc("railgun"), RAILGUN);

@@ -14,6 +14,7 @@ public class AllEvents
         TrinketEvents.init();
         LightSpell.init();
         ConsciousOceanEvents.init();
+        XenoEvents.init();
         SpellImpactEvents.POST.register(AdaptiveCompat::postSpellImpact);
         SoulMinionEvents.init();
         MiscEvents.init();

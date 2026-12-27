@@ -32,7 +32,8 @@ public class AllPackets
             C2SSelectSoulAlbum.class,
             C2SReleaseControl.class,
             C2SSpiritAttributeUpgrade.class,
-            C2SSpiritTomeShopBuy.class
+            C2SSpiritTomeShopBuy.class,
+            XenoDebugPacket.class
         );
 
         HANDLER.configureC2S(
@@ -40,7 +41,8 @@ public class AllPackets
             C2SSelectSoulAlbum.class,
             C2SReleaseControl.class,
             C2SSpiritAttributeUpgrade.class,
-            C2SSpiritTomeShopBuy.class
+            C2SSpiritTomeShopBuy.class,
+            XenoDebugPacket.class
         );
     }
 
@@ -53,7 +55,8 @@ public class AllPackets
             S2COpenQuestScreen.class,
             S2COpenSoulAlbumScreen.class,
             S2CBeam.class,
-            S2CBloodOverlay.class
+            S2CBloodOverlay.class,
+            XenoDebugPacket.class
         );
     }
 

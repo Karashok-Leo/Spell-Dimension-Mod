@@ -514,6 +514,8 @@ public enum SDTexts
         SpellDimension.ZH_TEXTS.addEntityType(AllEntities.BLACK_HOLE, "黑洞");
         SpellDimension.EN_TEXTS.addEntityType(AllEntities.SINGULARITY, "Singularity");
         SpellDimension.ZH_TEXTS.addEntityType(AllEntities.SINGULARITY, "奇点");
+        SpellDimension.EN_TEXTS.addEntityType(AllEntities.XENO, "Xeno");
+        SpellDimension.ZH_TEXTS.addEntityType(AllEntities.XENO, "临界");
         SpellDimension.EN_TEXTS.addEntityType(AllEntities.CHAIN_LIGHTNING, "Chain Lightning");
         SpellDimension.EN_TEXTS.addEntityType(AllEntities.CHAIN_LIGHTNING, "连锁闪电");
         SpellDimension.EN_TEXTS.addEntityType(AllEntities.BALL_LIGHTNING, "Ball Lightning");

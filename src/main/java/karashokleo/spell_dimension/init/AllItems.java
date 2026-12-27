@@ -104,6 +104,7 @@ public class AllItems
 
     // Misc Items
     public static Item DEBUG_STAFF;
+    public static XenoDebuggerItem XENO_DEBUGGER;
     public static DisenchantedEssenceItem DISENCHANTED_ESSENCE;
     public static MendingEssenceItem MENDING_ESSENCE;
     public static BrokenItem BROKEN_ITEM;
@@ -405,6 +406,12 @@ public class AllItems
             .register();
 
         // Misc Items
+        XENO_DEBUGGER = Entry.of("xeno_debugger", new XenoDebuggerItem())
+            .addModel("debug_staff")
+            .addEN()
+            .addZH("临界调试器")
+            .setTab(AllGroups.MISC)
+            .register();
         DEBUG_STAFF = Entry.of("debug_staff", new Item(new FabricItemSettings().maxCount(1)))
             .addEN()
             .addZH("调试法杖")

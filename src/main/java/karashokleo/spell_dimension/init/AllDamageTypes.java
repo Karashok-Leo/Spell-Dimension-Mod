@@ -10,11 +10,21 @@ import net.minecraft.registry.tag.DamageTypeTags;
 
 public class AllDamageTypes
 {
+    public static final RegistryKey<DamageType> XENO = RegistryKey.of(RegistryKeys.DAMAGE_TYPE, SpellDimension.modLoc("xeno"));
     public static final RegistryKey<DamageType> OBLIVION_BREASTPLATE = RegistryKey.of(RegistryKeys.DAMAGE_TYPE, SpellDimension.modLoc("oblivion_breastplate"));
 
     public static void register()
     {
         DamageTypeGenerator generator = new DamageTypeGenerator(SpellDimension.MOD_ID);
+
+        generator.register(
+            XENO,
+            new DamageType("xeno", DamageScaling.NEVER, 0F),
+            "%s was crushed by Xeno",
+            "%s was crushed by Xeno while fighting %s",
+            "%s被临界碾碎了",
+            "%s在与%s交战时被临界碾碎了"
+        );
 
         generator.register(
             OBLIVION_BREASTPLATE,

@@ -1,0 +1,25 @@
+{
+  "vertex": "spell-dimension:xeno_shadow",
+  "fragment": "spell-dimension:xeno_shadow",
+  "attributes": ["Position", "UV0", "Color"],
+  "samplers": [
+    {"name": "Depth"},
+    {"name": "FarSide"}
+  ],
+  "uniforms": [
+    {"name": "Mouth", "type": "float", "count": 3, "values": [0, 0, 0]},
+    {"name": "Clearance", "type": "float", "count": 2, "values": [1, 1]},
+    {"name": "Density", "type": "float", "count": 1, "values": [0]},
+    {"name": "Clip", "type": "matrix4x4", "count": 16, "values": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]},
+    {"name": "Camera", "type": "float", "count": 3, "values": [0, 0, 0]},
+    {"name": "Wrist", "type": "float", "count": 3, "values": [0, 0, 0]},
+    {"name": "Time", "type": "float", "count": 1, "values": [0]},
+    {"name": "XenoPlane", "type": "float", "count": 4, "values": [0, -1, 0, 0]},
+    {"name": "UpperArm", "type": "float", "count": 2, "values": [0, 1]},
+    {"name": "Along", "type": "float", "count": 3, "values": [0, 0, 0]},
+    {"name": "Thumb", "type": "float", "count": 3, "values": [0, 0, 0]},
+    {"name": "BackPass", "type": "float", "count": 1, "values": [0]},
+    {"name": "InverseClip", "type": "matrix4x4", "count": 16, "values": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]},
+    {"name": "MaterialDepth", "type": "float", "count": 1, "values": [0]}
+  ]
+}
