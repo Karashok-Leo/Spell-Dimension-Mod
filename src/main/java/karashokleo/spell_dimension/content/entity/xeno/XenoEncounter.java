@@ -140,10 +140,13 @@ public final class XenoEncounter implements XenoController
             LivingEntity target = follow.target();
             return new XenoMove.Input(XenoMove.Kind.FOLLOW, target.getPos(), null, Vec3d.fromPolar(0, target.getYaw()), follow.radius(), follow.ticks(), target.getId());
         }
-        if (play instanceof XenoPlay.Locked locked && locked.mode() != null && hasTarget())
+        if (play instanceof XenoPlay.Locked locked && locked.mode() != null)
         {
             LivingEntity target = sight.targetEntity();
-            return new XenoMove.Input(XenoMove.Kind.LOCKED, target.getPos(), null, Vec3d.fromPolar(0, target.getYaw()), move.rules().radius(), move.rules().ticks(), target.getId());
+            if (target != null)
+            {
+                return new XenoMove.Input(XenoMove.Kind.LOCKED, target.getPos(), null, Vec3d.fromPolar(0, target.getYaw()), move.rules().radius(), move.rules().ticks(), target.getId());
+            }
         }
         throw new IllegalArgumentException("Invalid xeno request or target");
     }
@@ -336,25 +339,9 @@ public final class XenoEncounter implements XenoController
         long now = world.getTime();
         XenoSnapshot previous = boss.snapshot();
         XenoMove previousMove = activeMove;
-        activeMove = plan.order().move();
         XenoOrder order = plan.order();
-        XenoSnapshot state = XenoSnapshot.create(
-            plan.site(),
-            activeMove.organ() == XenoMove.Organ.HAND,
-            activeMove.tracksFocus(order),
-            activeMove.timeline(order.ticks()),
-            order.a(),
-            order.b(),
-            order.c(),
-            order.radius(),
-            order.ticks(),
-            order.target(),
-            now,
-            observing(),
-            previous,
-            plan.join(),
-            previousMove == activeMove
-        );
+        activeMove = order.move();
+        XenoSnapshot state = XenoSnapshot.create(plan, now, observing(), previous, previousMove == activeMove);
         XenoMotion m = state.motion();
         if (previous == null || previous.castSeq() != state.castSeq())
         {

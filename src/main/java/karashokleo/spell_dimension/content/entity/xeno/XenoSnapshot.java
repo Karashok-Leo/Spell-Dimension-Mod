@@ -1,5 +1,7 @@
 package karashokleo.spell_dimension.content.entity.xeno;
 
+import karashokleo.spell_dimension.content.entity.xeno.move.XenoMove;
+import karashokleo.spell_dimension.content.entity.xeno.move.XenoPlay;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
 import net.minecraft.util.math.Vec3d;
@@ -14,10 +16,6 @@ public record XenoSnapshot(XenoSite site, XenoMotion motion, long castSeq)
 {
     private static final int SCHEMA = 1;
     private static final long INDEFINITE = Long.MAX_VALUE - XenoSnapshot.CLOSE - XenoSnapshot.GAP;
-    private static final int MIN_TICKS = 20;
-    private static final int MAX_TICKS = 1200;
-    private static final float MIN_RADIUS = 1;
-    private static final float MAX_RADIUS = 16;
     public static final int SKY_RISE = 20;
     public static final int WORLD_RISE = 12;
     public static final int CLOSE = 12;
@@ -68,15 +66,35 @@ public record XenoSnapshot(XenoSite site, XenoMotion motion, long castSeq)
         return motion.closeAt() + CLOSE + GAP;
     }
 
-    protected static XenoSnapshot create(XenoSite site, boolean hand, boolean tracksFocus, XenoTimeline timeline, Vec3d a, Vec3d b, Vec3d c, float radius, int ticks, int target, long now, boolean observing, @Nullable XenoSnapshot previous, boolean join, boolean sameCast)
+    protected static XenoSnapshot create(XenoPlacement.Plan plan, long now, boolean observing, @Nullable XenoSnapshot previous, boolean sameCast)
     {
+        XenoSite site = plan.site();
+        XenoOrder order = plan.order();
+        XenoMove move = order.move();
+        int ticks = order.ticks();
         boolean sky = site.space() == XenoSite.Space.SKY;
         boolean continuing = sky && previous != null && previous.motion.sky() && previous.motion.closing() > now && site.equals(previous.site);
         int travel = site.space().travel;
-        long openedAt = continuing || join ? previous.motion.openedAt() : now;
-        long start = continuing ? previous.motion.start() : join ? now : now + travel + (sky ? 0 : WORLD_RISE);
+        long openedAt = continuing || plan.join() ? previous.motion.openedAt() : now;
+        long start = continuing ? previous.motion.start() : plan.join() ? now : now + travel + (sky ? 0 : WORLD_RISE);
         long closing = sky && observing ? INDEFINITE : Math.max(start, now) + ticks;
-        XenoMotion motion = new XenoMotion(sky, hand, tracksFocus, openedAt, start, ticks, radius, a, b, c, target, travel, closing, sky ? CLOSE : travel, timeline);
+        XenoMotion motion = new XenoMotion(
+            sky,
+            move.organ() == XenoMove.Organ.HAND,
+            move.tracksFocus(order),
+            openedAt,
+            start,
+            ticks,
+            order.radius(),
+            order.a(),
+            order.b(),
+            order.c(),
+            order.target(),
+            travel,
+            closing,
+            sky ? CLOSE : travel,
+            move.timeline(ticks)
+        );
         long seq = previous == null ? 1 : previous.castSeq + (continuing && sameCast ? 0 : 1);
         return new XenoSnapshot(site, motion, seq);
     }
@@ -147,11 +165,11 @@ public record XenoSnapshot(XenoSite site, XenoMotion motion, long castSeq)
         int target = n.getInt("target");
         int exit = n.getInt("exit");
         float radius = n.getFloat("radius");
-        if (seq <= 0 || target < -1 || ticks < MIN_TICKS || ticks > MAX_TICKS || radius < MIN_RADIUS || radius > MAX_RADIUS || n.getInt("entry") != space.travel || exit <= 0 || exit > MAX_TICKS || sky && exit != CLOSE)
+        if (seq <= 0 || target < -1 || !XenoPlay.valid(radius, ticks) || n.getInt("entry") != space.travel || exit <= 0 || exit > XenoPlay.MAX_TICKS || sky && exit != CLOSE)
         {
             throw new IllegalArgumentException("Invalid xeno parameters");
         }
-        if (openedAt < 0 || start < openedAt || start > INDEFINITE - 2L * MAX_TICKS || closing < openedAt || closing > INDEFINITE - (sky ? 0 : exit))
+        if (openedAt < 0 || start < openedAt || start > INDEFINITE - 2L * XenoPlay.MAX_TICKS || closing < openedAt || closing > INDEFINITE - (sky ? 0 : exit))
         {
             throw new IllegalArgumentException("Invalid xeno clock");
         }

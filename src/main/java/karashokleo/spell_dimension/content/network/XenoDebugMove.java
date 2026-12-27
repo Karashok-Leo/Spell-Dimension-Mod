@@ -1,31 +1,27 @@
 package karashokleo.spell_dimension.content.network;
 
-import net.minecraft.text.Text;
+import karashokleo.spell_dimension.content.entity.xeno.move.XenoMove;
+import karashokleo.spell_dimension.content.entity.xeno.move.XenoMoves;
 
 public enum XenoDebugMove
 {
-    EYE_ROAM("EYE_ROAM"),
-    EYE_STARE("EYE_STARE"),
-    EYE_BEAM("EYE_BEAM"),
-    EYE_BLINK_BURST("EYE_BLINK_BURST"),
-    HOVER("HOVER"),
-    SLAM("SLAM"),
-    SWEEP("SWEEP"),
-    PALM_SLAP("PALM_SLAP"),
-    GRAB("GRAB"),
-    FINGER_SLASH("FINGER_SLASH"),
-    PALM_LASER("PALM_LASER"),
-    CLAW_DRAG("CLAW_DRAG");
+    EYE_ROAM(XenoMoves.EYE_ROAM),
+    EYE_STARE(XenoMoves.EYE_STARE),
+    EYE_BEAM(XenoMoves.EYE_BEAM),
+    EYE_BLINK_BURST(XenoMoves.EYE_BLINK_BURST),
+    HOVER(XenoMoves.HOVER),
+    SLAM(XenoMoves.SLAM),
+    SWEEP(XenoMoves.SWEEP),
+    PALM_SLAP(XenoMoves.PALM_SLAP),
+    GRAB(XenoMoves.GRAB),
+    FINGER_SLASH(XenoMoves.FINGER_SLASH),
+    PALM_LASER(XenoMoves.PALM_LASER),
+    CLAW_DRAG(XenoMoves.CLAW_DRAG);
 
-    private final Text displayName;
+    public final XenoMove move;
 
-    XenoDebugMove(String displayName)
+    private XenoDebugMove(XenoMove move)
     {
-        this.displayName = Text.literal(displayName);
-    }
-
-    public Text displayName()
-    {
-        return displayName;
+        this.move = move;
     }
 }

@@ -1,6 +1,7 @@
 package karashokleo.spell_dimension.content.entity.xeno.move;
 
-import karashokleo.spell_dimension.content.entity.xeno.*;
+import karashokleo.spell_dimension.content.entity.xeno.XenoHandRig;
+import karashokleo.spell_dimension.content.entity.xeno.XenoVisual;
 
 public final class HoverMove implements XenoMove.Hand
 {

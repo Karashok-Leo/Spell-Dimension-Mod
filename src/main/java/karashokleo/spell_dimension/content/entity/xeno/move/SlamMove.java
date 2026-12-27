@@ -3,7 +3,8 @@ package karashokleo.spell_dimension.content.entity.xeno.move;
 import karashokleo.spell_dimension.content.entity.xeno.*;
 import net.minecraft.util.math.Vec3d;
 
-import static karashokleo.spell_dimension.content.entity.xeno.XenoMotion.*;
+import static karashokleo.spell_dimension.content.entity.xeno.XenoMotion.HAND_SCALE;
+import static karashokleo.spell_dimension.content.entity.xeno.XenoMotion.ease;
 
 public final class SlamMove implements XenoMove.Hand
 {

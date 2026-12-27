@@ -1,13 +1,15 @@
 package karashokleo.spell_dimension.content.entity.xeno.move;
 
-import karashokleo.spell_dimension.content.entity.xeno.*;
+import karashokleo.spell_dimension.content.entity.xeno.XenoMotion;
+import karashokleo.spell_dimension.content.entity.xeno.XenoTimeline;
+import karashokleo.spell_dimension.content.entity.xeno.XenoVisual;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.math.Vec3d;
 
-import static karashokleo.spell_dimension.content.entity.xeno.XenoMotion.*;
+import static karashokleo.spell_dimension.content.entity.xeno.XenoMotion.ease;
 
 public final class EyeStareMove implements XenoMove.Eye
 {

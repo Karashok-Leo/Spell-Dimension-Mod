@@ -1,9 +1,11 @@
 package karashokleo.spell_dimension.content.entity.xeno.move;
 
-import karashokleo.spell_dimension.content.entity.xeno.*;
+import karashokleo.spell_dimension.content.entity.xeno.XenoMotion;
+import karashokleo.spell_dimension.content.entity.xeno.XenoTimeline;
+import karashokleo.spell_dimension.content.entity.xeno.XenoVisual;
 import net.minecraft.util.math.Vec3d;
 
-import static karashokleo.spell_dimension.content.entity.xeno.XenoMotion.*;
+import static karashokleo.spell_dimension.content.entity.xeno.XenoMotion.ease;
 
 public final class EyeBlinkBurstMove implements XenoMove.Eye
 {

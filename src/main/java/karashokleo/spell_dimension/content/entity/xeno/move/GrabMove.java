@@ -132,16 +132,15 @@ public final class GrabMove implements XenoMove.Hand
                     held.put(e.getId(), e.getPos().add(0, e.getHeight() * .5, 0).subtract(center));
                     context.markConnected(e);
                 }
+                if (held.isEmpty())
+                {
+                    return Step.WITHDRAW;
+                }
             }
-            if (time == catchAt && held.isEmpty())
-            {
-                return Step.WITHDRAW;
-            }
-            int previous = held.size();
             boolean releasing = time == releaseAt(m);
             Vec3d velocity = releasing ? center.subtract(context.pose(time - 1).palmGripAnchor()).multiply(.34) : Vec3d.ZERO;
             double closure = closure(m, time);
-            double release = XenoMotion.ease((time - m.timeline().end()) / (double) (releaseAt(m) - m.timeline().end()));
+            double release = ease((time - m.timeline().end()) / (double) (releaseAt(m) - m.timeline().end()));
             boolean finish = time == m.timeline().end();
             boolean squeeze = crushTick(m, time);
             if (squeeze && !held.isEmpty())
@@ -169,10 +168,7 @@ public final class GrabMove implements XenoMove.Hand
                     return releasing || !e.isAlive();
                 }
             );
-            if (time == catchAt || previous != held.size())
-            {
-                context.syncHeld(held.keySet().stream().mapToInt(Integer::intValue).toArray());
-            }
+            context.setHolding(!held.isEmpty());
             return Step.CONTINUE;
         }
 

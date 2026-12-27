@@ -6,7 +6,8 @@ import net.minecraft.util.math.Vec3d;
 
 import java.util.List;
 
-import static karashokleo.spell_dimension.content.entity.xeno.XenoMotion.*;
+import static karashokleo.spell_dimension.content.entity.xeno.XenoMotion.HAND_SCALE;
+import static karashokleo.spell_dimension.content.entity.xeno.XenoMotion.ease;
 
 public final class SweepMove implements XenoMove.Hand
 {

@@ -60,12 +60,8 @@ public record XenoRenderFrame(long sampleTick, long castSeq, double age, @Nullab
                 writeRelative(out, pose.arm().shoulder(), origin);
                 writeRelative(out, pose.arm().elbow(), origin);
                 writeRelative(out, pose.arm().wrist(), origin);
-                writeVec(out, pose.arm().forearm().thumb());
-                writeVec(out, pose.arm().forearm().fingers());
-                writeVec(out, pose.arm().forearm().palm());
-                writeVec(out, pose.frame().thumb());
-                writeVec(out, pose.frame().fingers());
-                writeVec(out, pose.frame().palm());
+                writeFrame(out, pose.arm().forearm());
+                writeFrame(out, pose.frame());
                 out.writeFloat((float) pose.angles().roll());
                 out.writeFloat((float) pose.angles().flexion());
                 out.writeFloat((float) pose.angles().deviation());
@@ -101,7 +97,7 @@ public record XenoRenderFrame(long sampleTick, long castSeq, double age, @Nullab
     @Nullable
     public static XenoRenderFrame unpack(NbtCompound nbt, Vec3d origin)
     {
-        if (nbt.isEmpty() || !nbt.contains(DATA_KEY, NbtElement.BYTE_ARRAY_TYPE))
+        if (!nbt.contains(DATA_KEY, NbtElement.BYTE_ARRAY_TYPE))
         {
             return null;
         }
@@ -150,8 +146,8 @@ public record XenoRenderFrame(long sampleTick, long castSeq, double age, @Nullab
                 Vec3d shoulder = readRelative(in, origin);
                 Vec3d elbow = readRelative(in, origin);
                 Vec3d wrist = readRelative(in, origin);
-                XenoArm.Frame forearm = orthoFrame(readVec(in), readVec(in));
-                XenoArm.Frame handFrame = orthoFrame(readVec(in), readVec(in));
+                XenoArm.Frame forearm = readFrame(in);
+                XenoArm.Frame handFrame = readFrame(in);
                 XenoArm.Angles angles = new XenoArm.Angles(in.readFloat(), in.readFloat(), in.readFloat());
                 XenoArm arm = new XenoArm(shoulder, elbow, wrist, forearm);
                 pose = new XenoMotion.Pose(
@@ -190,11 +186,11 @@ public record XenoRenderFrame(long sampleTick, long castSeq, double age, @Nullab
 
     public static XenoRenderFrame lerp(XenoRenderFrame a, XenoRenderFrame b, double t)
     {
-        if (t <= 0 || a == b || a.castSeq != b.castSeq)
+        if (t <= 0)
         {
-            return t <= 0 ? a : b;
+            return a;
         }
-        if (t >= 1)
+        if (t >= 1 || a == b || a.castSeq != b.castSeq)
         {
             return b;
         }
@@ -223,16 +219,12 @@ public record XenoRenderFrame(long sampleTick, long castSeq, double age, @Nullab
         visual.cutA = va.cutA.lerp(vb.cutA, t);
         visual.cutC = va.cutC.lerp(vb.cutC, t);
         visual.ghosts = vb.ghosts;
-        XenoMotion.Pose pose = null;
-        XenoDigits.ContactData[] contacts = null;
+        XenoMotion.Pose pose = b.pose;
+        XenoDigits.ContactData[] contacts = b.contacts;
         if (a.pose != null && b.pose != null && a.contacts != null && b.contacts != null)
         {
             pose = lerpPose(a.pose, b.pose, t);
             contacts = lerpContacts(a.contacts, b.contacts, t);
-        } else if (b.pose != null)
-        {
-            pose = b.pose;
-            contacts = b.contacts;
         }
         return new XenoRenderFrame(b.sampleTick, b.castSeq, MathHelper.lerp(t, a.age, b.age), gaze, visual, pose, contacts);
     }
@@ -283,7 +275,7 @@ public record XenoRenderFrame(long sampleTick, long castSeq, double age, @Nullab
 
     private static XenoArm.Frame orthoFrame(Vec3d thumb, Vec3d fingers)
     {
-        Vec3d f = fingers.lengthSquared() < 1.e-8 ? new Vec3d(0, -1, 0) : fingers.normalize();
+        Vec3d f = fingers.lengthSquared() < 1.e-8 ? XenoMotion.DOWN : fingers.normalize();
         Vec3d t = thumb.subtract(f.multiply(thumb.dotProduct(f)));
         if (t.lengthSquared() < 1.e-8)
         {
@@ -292,6 +284,18 @@ public record XenoRenderFrame(long sampleTick, long castSeq, double age, @Nullab
         t = t.normalize();
         Vec3d p = t.crossProduct(f).normalize();
         return new XenoArm.Frame(t, f, p);
+    }
+
+    private static void writeFrame(DataOutputStream out, XenoArm.Frame frame) throws IOException
+    {
+        writeVec(out, frame.thumb());
+        writeVec(out, frame.fingers());
+        writeVec(out, frame.palm());
+    }
+
+    private static XenoArm.Frame readFrame(DataInputStream in) throws IOException
+    {
+        return new XenoArm.Frame(readVec(in), readVec(in), readVec(in));
     }
 
     private static void writeRelative(DataOutputStream out, Vec3d v, Vec3d origin) throws IOException

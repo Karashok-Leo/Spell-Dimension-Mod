@@ -38,7 +38,7 @@ public final class XenoAttackExecutor implements MoveContext
     private final Vec3d clearingPoint;
     private final Set<Integer> struck = new HashSet<>();
     private XenoSnapshot snapshot;
-    private XenoMove.Execution execution;
+    private final XenoMove.Execution execution;
     private boolean connected;
 
     protected XenoAttackExecutor(XenoEntity boss, ServerWorld world, XenoMove move, XenoSnapshot snapshot, XenoEyeSight sight, int lock, @Nullable Vec3d clearingPoint)
@@ -79,8 +79,7 @@ public final class XenoAttackExecutor implements MoveContext
             execution.stop(this, reason);
         } finally
         {
-            execution = null;
-            boss.releaseGrip();
+            setHolding(false);
         }
     }
 
@@ -155,9 +154,9 @@ public final class XenoAttackExecutor implements MoveContext
     }
 
     @Override
-    public void syncHeld(int[] ids)
+    public void setHolding(boolean holding)
     {
-        boss.setHeldIds(ids);
+        boss.setHolding(holding);
     }
 
     @Override
@@ -178,7 +177,7 @@ public final class XenoAttackExecutor implements MoveContext
     @Override
     public void particles(ParticleEffect effect, Vec3d p, int count, double x, double y, double z, double speed)
     {
-        if (world.isChunkLoaded(BlockPos.ofFloored(p)))
+        if (XenoPlacement.isChunkLoaded(world, BlockPos.ofFloored(p)))
         {
             world.spawnParticles(effect, p.x, p.y, p.z, count, x, y, z, speed);
         }
@@ -194,7 +193,7 @@ public final class XenoAttackExecutor implements MoveContext
     public void dislodge(Vec3d point, @Nullable Vec3d velocity)
     {
         BlockPos pos = BlockPos.ofFloored(point);
-        if (world.getGameRules().getBoolean(GameRules.DO_MOB_GRIEFING) && world.isChunkLoaded(pos))
+        if (world.getGameRules().getBoolean(GameRules.DO_MOB_GRIEFING) && XenoPlacement.isChunkLoaded(world, pos))
         {
             BlockState state = world.getBlockState(pos);
             if (loose(state) && breakable(pos, state))
@@ -287,7 +286,7 @@ public final class XenoAttackExecutor implements MoveContext
 
     private void clearTerrain(BlockPos pos)
     {
-        if (!world.isChunkLoaded(pos))
+        if (!XenoPlacement.isChunkLoaded(world, pos))
         {
             return;
         }
@@ -325,7 +324,7 @@ public final class XenoAttackExecutor implements MoveContext
     public void burst(Vec3d p, float power)
     {
         BlockPos center = BlockPos.ofFloored(p);
-        if (!world.isChunkLoaded(center))
+        if (!XenoPlacement.isChunkLoaded(world, center))
         {
             return;
         }

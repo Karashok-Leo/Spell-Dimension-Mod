@@ -6,7 +6,7 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 
-import static karashokleo.spell_dimension.content.entity.xeno.XenoMotion.*;
+import static karashokleo.spell_dimension.content.entity.xeno.XenoMotion.ease;
 
 public final class FingerSlashMove implements XenoMove.Hand
 {

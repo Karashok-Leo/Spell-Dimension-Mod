@@ -139,7 +139,7 @@ public record XenoMotion(boolean sky, boolean hand, boolean tracksFocus, long op
     public static double floorHeight(World world, int x, int z, double reference)
     {
         BlockPos.Mutable pos = new BlockPos.Mutable(x, MathHelper.floor(reference), z);
-        if (!world.isChunkLoaded(pos))
+        if (!XenoPlacement.isChunkLoaded(world, pos))
         {
             return Double.NEGATIVE_INFINITY;
         }

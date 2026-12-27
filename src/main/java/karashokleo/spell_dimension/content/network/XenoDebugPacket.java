@@ -5,8 +5,6 @@ import dev.xkmc.l2serial.network.SerialPacketS2C;
 import dev.xkmc.l2serial.serialization.SerialClass;
 import karashokleo.spell_dimension.client.screen.XenoDebuggerScreen;
 import karashokleo.spell_dimension.content.entity.xeno.XenoEntity;
-import karashokleo.spell_dimension.content.entity.xeno.move.XenoMove;
-import karashokleo.spell_dimension.content.entity.xeno.move.XenoMoves;
 import karashokleo.spell_dimension.content.entity.xeno.move.XenoPlay;
 import karashokleo.spell_dimension.content.item.XenoDebuggerItem;
 import karashokleo.spell_dimension.init.AllItems;
@@ -80,7 +78,7 @@ public record XenoDebugPacket(Operation operation, int entityId, @Nullable XenoD
                 {
                     try
                     {
-                        boss.playMove(resolve(debugMove), XenoPlay.loop());
+                        boss.playMove(debugMove.move, XenoPlay.loop());
                     } catch (IllegalArgumentException invalid)
                     {
                         player.sendMessage(Text.literal(invalid.getMessage()), true);
@@ -88,25 +86,6 @@ public record XenoDebugPacket(Operation operation, int entityId, @Nullable XenoD
                 }
             }
         }
-    }
-
-    private static XenoMove resolve(XenoDebugMove debugMove)
-    {
-        return switch (debugMove)
-        {
-            case EYE_ROAM -> XenoMoves.EYE_ROAM;
-            case EYE_STARE -> XenoMoves.EYE_STARE;
-            case EYE_BEAM -> XenoMoves.EYE_BEAM;
-            case EYE_BLINK_BURST -> XenoMoves.EYE_BLINK_BURST;
-            case HOVER -> XenoMoves.HOVER;
-            case SLAM -> XenoMoves.SLAM;
-            case SWEEP -> XenoMoves.SWEEP;
-            case PALM_SLAP -> XenoMoves.PALM_SLAP;
-            case GRAB -> XenoMoves.GRAB;
-            case FINGER_SLASH -> XenoMoves.FINGER_SLASH;
-            case PALM_LASER -> XenoMoves.PALM_LASER;
-            case CLAW_DRAG -> XenoMoves.CLAW_DRAG;
-        };
     }
 
     private void selectTarget(ServerPlayerEntity player, XenoEntity boss)

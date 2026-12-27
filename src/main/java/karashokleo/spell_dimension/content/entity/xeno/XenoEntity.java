@@ -13,7 +13,6 @@ import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
-import net.minecraft.text.Text;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
@@ -21,7 +20,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.function.Consumer;
 
 /**
- * Each tracker update carries the complete portal, motion, and generic sampled render frame.
+ * Portal state and sampled poses share a cast sequence across tracker updates.
  */
 public final class XenoEntity extends Entity implements XenoController
 {
@@ -171,18 +170,14 @@ public final class XenoEntity extends Entity implements XenoController
         {
             return;
         }
-        if (currFrame == null || currFrame.castSeq() != next.castSeq())
+        if (currFrame == null)
         {
             prevFrame = next;
-            currFrame = next;
         } else if (next.sampleTick() > currFrame.sampleTick())
         {
             prevFrame = currFrame;
-            currFrame = next;
-        } else
-        {
-            currFrame = next;
         }
+        currFrame = next;
         frameTick = getWorld().getTime();
     }
 
@@ -263,14 +258,9 @@ public final class XenoEntity extends Entity implements XenoController
         return XenoRenderFrame.lerp(prevFrame, currFrame, tickDelta);
     }
 
-    protected void releaseGrip()
+    protected void setHolding(boolean holding)
     {
-        held = false;
-    }
-
-    protected void setHeldIds(int[] ids)
-    {
-        held = ids.length > 0;
+        held = holding;
     }
 
     protected void focus(Vec3d visible)

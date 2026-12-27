@@ -32,14 +32,13 @@ public final class XenoMoveEffects
         private long castSeq = -1;
         private long lastSampleTick = Long.MIN_VALUE;
         private final ArrayDeque<PoseSample> poses = new ArrayDeque<>();
-        @SuppressWarnings("unchecked")
-        private final List<TrailSample>[] trails = new List[XenoDigits.COUNT];
+        private final List<List<TrailSample>> trails = new ArrayList<>(XenoDigits.COUNT);
 
         private History()
         {
             for (int i = 0; i < XenoDigits.COUNT; i++)
             {
-                trails[i] = new ArrayList<>();
+                trails.add(new ArrayList<>());
             }
         }
 
@@ -48,10 +47,7 @@ public final class XenoMoveEffects
             castSeq = seq;
             lastSampleTick = Long.MIN_VALUE;
             poses.clear();
-            for (int i = 0; i < XenoDigits.COUNT; i++)
-            {
-                trails[i].clear();
-            }
+            trails.forEach(List::clear);
         }
     }
 
@@ -59,24 +55,25 @@ public final class XenoMoveEffects
     {
         ClientEntityEvents.ENTITY_UNLOAD.register((entity, world) -> HISTORIES.remove(entity));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> HISTORIES.clear());
-        ClientTickEvents.END_WORLD_TICK.register(world ->
-        {
-            long now = world.getTime();
-            for (var entry : HISTORIES.entrySet())
+        ClientTickEvents.END_WORLD_TICK.register(
+            world ->
             {
-                XenoEntity boss = entry.getKey();
-                XenoSnapshot state = boss.snapshot();
-                if (state == null || boss.getWorld() != world)
+                long now = world.getTime();
+                for (XenoEntity boss : HISTORIES.keySet())
                 {
-                    continue;
-                }
-                XenoRenderFrame frame = boss.renderFrame(now, 1f);
-                if (frame != null)
-                {
-                    record(boss, frame, state.site().origin(), world);
+                    XenoSnapshot state = boss.snapshot();
+                    if (state == null || boss.getWorld() != world)
+                    {
+                        continue;
+                    }
+                    XenoRenderFrame frame = boss.renderFrame(now, 1f);
+                    if (frame != null)
+                    {
+                        record(boss, frame, state.site().origin(), world);
+                    }
                 }
             }
-        });
+        );
     }
 
     public static void record(XenoEntity boss, XenoRenderFrame frame, Vec3d origin, World world)
@@ -108,7 +105,7 @@ public final class XenoMoveEffects
                     if ((mask & (1 << i)) != 0)
                     {
                         Vec3d pad = XenoDigits.digit(i).plant(world, contacts[i], pose, i).pad();
-                        history.trails[i].add(new TrailSample(frame.age(), pad.x - origin.x, pad.z - origin.z));
+                        history.trails.get(i).add(new TrailSample(frame.age(), pad.x - origin.x, pad.z - origin.z));
                     }
                 }
             }
@@ -119,7 +116,7 @@ public final class XenoMoveEffects
     public static PoseSample samplePose(XenoEntity boss, double targetAge)
     {
         History history = HISTORIES.get(boss);
-        if (history == null || history.poses.isEmpty())
+        if (history == null)
         {
             return null;
         }
@@ -189,7 +186,7 @@ public final class XenoMoveEffects
 
     private static List<TrailSample> buildTrailCurve(@Nullable History history, World world, Vec3d origin, double age, int trailMask, @Nullable XenoMotion.Pose pose, XenoDigits.ContactData @Nullable [] contacts, int digit)
     {
-        List<TrailSample> recorded = history != null ? history.trails[digit] : List.of();
+        List<TrailSample> recorded = history != null ? history.trails.get(digit) : List.of();
         boolean live = (trailMask & (1 << digit)) != 0 && pose != null && contacts != null;
         if (recorded.isEmpty() && !live)
         {

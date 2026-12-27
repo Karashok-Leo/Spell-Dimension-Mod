@@ -1,6 +1,9 @@
 package karashokleo.spell_dimension.content.entity.xeno.move;
 
-import karashokleo.spell_dimension.content.entity.xeno.*;
+import karashokleo.spell_dimension.content.entity.xeno.XenoMotion;
+import karashokleo.spell_dimension.content.entity.xeno.XenoPlacement;
+import karashokleo.spell_dimension.content.entity.xeno.XenoSnapshot;
+import karashokleo.spell_dimension.content.entity.xeno.XenoVisual;
 import net.minecraft.util.math.Vec3d;
 
 public final class EyeRoamMove implements XenoMove.Eye

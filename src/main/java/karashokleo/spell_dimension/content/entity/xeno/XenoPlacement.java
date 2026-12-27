@@ -7,8 +7,10 @@ import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
+import net.minecraft.util.math.ChunkSectionPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.RaycastContext;
+import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
 import static karashokleo.spell_dimension.content.entity.xeno.XenoSite.Space.*;
@@ -277,9 +279,14 @@ public final class XenoPlacement
         return loaded(order.a()) && loaded(order.b()) && loaded(order.c());
     }
 
+    protected static boolean isChunkLoaded(World world, BlockPos pos)
+    {
+        return world.isChunkLoaded(ChunkSectionPos.getSectionCoord(pos.getX()), ChunkSectionPos.getSectionCoord(pos.getZ()));
+    }
+
     private boolean loaded(Vec3d point)
     {
         BlockPos pos = BlockPos.ofFloored(point);
-        return world.isChunkLoaded(pos) && world.getWorldBorder().contains(pos);
+        return isChunkLoaded(world, pos) && world.getWorldBorder().contains(pos);
     }
 }

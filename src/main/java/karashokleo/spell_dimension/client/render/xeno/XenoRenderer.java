@@ -25,7 +25,10 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.Heightmap;
 import net.minecraft.world.World;
 import org.joml.Matrix4f;
-import org.lwjgl.opengl.*;
+import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL13;
+import org.lwjgl.opengl.GL20;
+import org.lwjgl.opengl.GL30;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -315,7 +318,8 @@ public final class XenoRenderer
             return;
         }
         XenoRenderFrame frame = boss.renderFrame(tick, ctx.tickDelta());
-        if (frame == null)
+        boolean hand = motion.hand();
+        if (frame == null || (hand ? frame.pose() == null : frame.gaze() == null))
         {
             return;
         }
@@ -332,24 +336,19 @@ public final class XenoRenderer
         xeno.getUniformOrDefault("ClearRatio").set((float) XenoArm.CLEAR_WIDTH_RATIO, (float) XenoArm.CLEAR_HEIGHT_RATIO);
         xeno.addSampler("Body", body.getColorAttachment());
         xeno.addSampler("SkinDepth", body.getDepthAttachment());
-        boolean hand = motion.hand();
         XenoMotion.Pose pose = hand ? frame.pose() : null;
-        if (hand && pose == null)
-        {
-            return;
-        }
         Vec3d mouth = site.center().subtract(origin);
         xeno.getUniformOrDefault("Mouth").set(mouth.toVector3f());
         xeno.getUniformOrDefault("Normal").set(site.normal().toVector3f());
         xeno.getUniformOrDefault("Right").set(site.right().toVector3f());
         xeno.getUniformOrDefault("Radii").set((hand ? Vec3d.ZERO : motion.sky() ? XenoEyeGeometry.SKY_RADII : XenoEyeGeometry.RADII).toVector3f());
-        XenoEyeGeometry globe = hand || frame.gaze() == null ? null : XenoEyeGeometry.sample(state, age, frame.gaze());
+        XenoEyeGeometry globe = hand ? null : XenoEyeGeometry.sample(state, age, frame.gaze());
         double planeDistance = (hand ? pose.wrist() : globe.pupil()).subtract(site.center()).dotProduct(site.normal());
         float ripple = (float) Math.exp(-Math.pow(planeDistance / (hand ? 7 : .88), 2));
         float width = hand ? XenoArm.HALF_WIDTH : motion.sky() ? XenoEyeGeometry.SKY_WIDTH : XenoEyeGeometry.HALF_WIDTH;
         float height = hand ? XenoArm.HALF_HEIGHT : motion.sky() ? XenoEyeGeometry.SKY_HEIGHT : XenoEyeGeometry.HALF_HEIGHT;
         xeno.getUniformOrDefault("Door").set(width, height, ripple);
-        if (!hand && globe != null)
+        if (globe != null)
         {
             xeno.getUniformOrDefault("Gaze").set((float) globe.u(), (float) globe.v());
             xeno.getUniformOrDefault("Eye").set(globe.center().subtract(origin).toVector3f());

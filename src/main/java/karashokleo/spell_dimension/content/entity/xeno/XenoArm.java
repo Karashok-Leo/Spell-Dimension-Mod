@@ -3,6 +3,8 @@ package karashokleo.spell_dimension.content.entity.xeno;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 
+import static karashokleo.spell_dimension.content.entity.xeno.XenoMotion.DOWN;
+
 /**
  * The right arm uses a world-space frame fixed to the torso.
  */
@@ -11,17 +13,11 @@ public record XenoArm(Vec3d shoulder, Vec3d elbow, Vec3d wrist, Frame forearm)
     // Wrist to longest fingertip is about 24 blocks in the open hand.
     public static final double UPPER_LENGTH = 42;
     public static final double FOREARM_LENGTH = 34;
-    private static final Vec3d DOWN = new Vec3d(0, -1, 0);
     private static final Vec3d HEAD = XenoMotion.SKY_RAY.multiply(-1, 0, -1).normalize();
 
     // The giant lies face down with its head towards the arena. Right x chest = head.
-    protected record Torso(Vec3d right, Vec3d chest, Vec3d head)
-    {
-    }
-
-    protected static final Torso TORSO_BASIS = new Torso(DOWN.crossProduct(HEAD), DOWN, HEAD);
-    // Fixed offset between a hand rig and its world portal.
-    // All spectators see the same pose.
+    private static final Vec3d RIGHT = DOWN.crossProduct(HEAD);
+    // Offset from the hand rig origin to the portal center.
     public static final Vec3d MOUTH = XenoMotion.SKY_RAY.multiply(66).add(0, XenoEyeGeometry.EYE_HEIGHT - XenoSite.OPENING_HEIGHT, 0);
     private static final Vec3d REST_REACH = XenoMotion.SKY_RAY.negate();
     public static final float HALF_WIDTH = 37;
@@ -33,9 +29,9 @@ public record XenoArm(Vec3d shoulder, Vec3d elbow, Vec3d wrist, Frame forearm)
     public static final double CLEAR_Y = HALF_HEIGHT * CLEAR_HEIGHT_RATIO;
     public static final Vec3d GATE_RIGHT = new Vec3d(REST_REACH.z, 0, -REST_REACH.x).normalize();
     public static final Vec3d GATE_UP = REST_REACH.crossProduct(GATE_RIGHT);
-    private static final Vec3d ELBOW_POLE = TORSO_BASIS.right.multiply(.84).subtract(TORSO_BASIS.head.multiply(.64)).subtract(TORSO_BASIS.chest.multiply(.24));
+    private static final Vec3d ELBOW_POLE = RIGHT.multiply(.84).subtract(HEAD.multiply(.64)).subtract(DOWN.multiply(.24));
     private static final Vec3d OUTWARD = reject(ELBOW_POLE, REST_REACH);
-    private static final Vec3d FORWARD = HEAD.subtract(TORSO_BASIS.right.multiply(.68)).normalize();
+    private static final Vec3d FORWARD = HEAD.subtract(RIGHT.multiply(.68)).normalize();
     private static final Vec3d THUMB = FORWARD.crossProduct(DOWN);
 
     private static Vec3d reject(Vec3d vector, Vec3d axis)

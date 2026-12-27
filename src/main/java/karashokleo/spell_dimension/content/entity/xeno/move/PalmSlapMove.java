@@ -36,7 +36,6 @@ public final class PalmSlapMove implements XenoMove.Hand
     @Override
     public void gesture(XenoHandRig.Frame frame, XenoHandRig.Gesture g)
     {
-        XenoMotion m = frame.motion();
         XenoHandRig.Drop drop = frame.drop();
         g.drive = new Vec3d(.64, -.56, .72).normalize();
         g.lead = g.weight = g.flat = drop.wind() * (1 - drop.recover());

@@ -3,6 +3,7 @@ package karashokleo.spell_dimension.content.entity.xeno.move;
 import karashokleo.spell_dimension.content.entity.xeno.XenoEyeGeometry;
 import karashokleo.spell_dimension.content.entity.xeno.XenoMotion;
 import karashokleo.spell_dimension.content.entity.xeno.XenoSnapshot;
+import karashokleo.spell_dimension.content.entity.xeno.XenoTimeline;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.particle.ParticleEffect;
 import net.minecraft.particle.ParticleTypes;
@@ -38,7 +39,7 @@ public interface MoveContext
     @Nullable
     LivingEntity held(int id);
 
-    void syncHeld(int[] ids);
+    void setHolding(boolean holding);
 
     void moveHeld(LivingEntity target, Vec3d point, Vec3d velocity);
 
@@ -64,7 +65,7 @@ public interface MoveContext
 
     default void wave(int age, Vec3d landing, double radius, float damage, double force, double up, @Nullable Vec3d pupil)
     {
-        var timeline = snapshot().motion().timeline();
+        XenoTimeline timeline = snapshot().motion().timeline();
         int dt = age - timeline.impact();
         if (dt == 0)
         {

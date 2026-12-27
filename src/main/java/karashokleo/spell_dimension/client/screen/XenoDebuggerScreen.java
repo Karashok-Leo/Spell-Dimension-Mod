@@ -8,10 +8,18 @@ import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.tooltip.Tooltip;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.text.Text;
+import net.minecraft.util.math.MathHelper;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.Arrays;
+import java.util.Comparator;
 
 public final class XenoDebuggerScreen extends Screen
 {
+    private static final XenoDebugMove[] MOVES = Arrays.stream(XenoDebugMove.values())
+        .filter(entry -> entry.move.rules().debugVisible())
+        .sorted(Comparator.comparingInt(entry -> entry.move.rules().sortKey()))
+        .toArray(XenoDebugMove[]::new);
     private static final int BUTTON_WIDTH = 140;
     private static final int COLUMN_STEP = BUTTON_WIDTH + 8;
     private static final int ROW_STEP = 24;
@@ -36,22 +44,21 @@ public final class XenoDebuggerScreen extends Screen
             button(center - buttonWidth / 2, height / 2, buttonWidth, Text.literal("Spawn Boss"), XenoDebugPacket.Operation.SPAWN, null);
             return;
         }
-        XenoDebugMove[] moves = XenoDebugMove.values();
         int columns = width >= 2 * COLUMN_STEP ? 2 : 1;
         int rows = Math.max(1, (height - 4 * ROW_STEP) / ROW_STEP);
         int capacity = rows * columns;
-        int pages = Math.max(1, (moves.length + capacity - 1) / capacity);
-        page = Math.max(0, Math.min(pages - 1, page));
-        rows = Math.min(rows, (moves.length + columns - 1) / columns);
+        int pages = Math.max(1, (MOVES.length + capacity - 1) / capacity);
+        page = MathHelper.clamp(page, 0, pages - 1);
+        rows = Math.min(rows, (MOVES.length + columns - 1) / columns);
         titleY = (height - (rows + (pages > 1 ? 4 : 3)) * ROW_STEP) / 2 + 4;
         int top = titleY + ROW_STEP - 4;
         button(center - buttonWidth - 4, top, buttonWidth, Text.literal("Clear Target"), XenoDebugPacket.Operation.CLEAR, null);
         button(center + 4, top, buttonWidth, Text.literal("Normal State"), XenoDebugPacket.Operation.NORMAL, null);
         int left = center - (columns == 2 ? COLUMN_STEP : buttonWidth / 2);
-        for (int i = 0; i < capacity && page * capacity + i < moves.length; i++)
+        for (int i = 0; i < capacity && page * capacity + i < MOVES.length; i++)
         {
-            XenoDebugMove move = moves[page * capacity + i];
-            button(left + i % columns * COLUMN_STEP, top + (1 + i / columns) * ROW_STEP, buttonWidth, move.displayName(), XenoDebugPacket.Operation.LOOP, move);
+            XenoDebugMove move = MOVES[page * capacity + i];
+            button(left + i % columns * COLUMN_STEP, top + (1 + i / columns) * ROW_STEP, buttonWidth, Text.literal(move.name()), XenoDebugPacket.Operation.LOOP, move);
         }
         int bottom = top + (rows + 1) * ROW_STEP;
         if (pages > 1)
@@ -77,12 +84,11 @@ public final class XenoDebuggerScreen extends Screen
             AllPackets.toServer(new XenoDebugPacket(operation, bossId, move));
             close();
         };
-        String full = label.getString();
-        Text shortName = textRenderer.getWidth(label) <= size - 8 ? label : Text.literal(textRenderer.trimToWidth(full, size - 16) + "…");
+        Text shortName = textRenderer.getWidth(label) <= size - 8 ? label : Text.literal(textRenderer.trimToWidth(label.getString(), size - 16) + "…");
         ButtonWidget widget = addDrawableChild(ButtonWidget.builder(shortName, press).dimensions(x, y, size, 20).build());
         if (move != null)
         {
-            widget.setTooltip(Tooltip.of(Text.literal(full + "\n" + move.name())));
+            widget.setTooltip(Tooltip.of(label));
         }
     }
 
